@@ -1,0 +1,100 @@
+services:
+  central-db:
+    image: mysql:8.0
+    container_name: pos-central-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: sistem_pos_central
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Jakarta
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "33060:3306"
+    volumes:
+      - central_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  central-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pos-central-app
+    restart: unless-stopped
+    env_file:
+      - ./docker/env/central.env
+    depends_on:
+      central-db:
+        condition: service_healthy
+    ports:
+      - "8080:8000"
+
+  central-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pos-central-worker
+    restart: unless-stopped
+    env_file:
+      - ./docker/env/central.env
+    depends_on:
+      central-db:
+        condition: service_healthy
+    command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=1", "--timeout=120"]
+
+  branch-db:
+    image: mysql:8.0
+    container_name: pos-branch-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: sistem_pos_branch_001
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Jakarta
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "33061:3306"
+    volumes:
+      - branch_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  branch-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pos-branch-app
+    restart: unless-stopped
+    env_file:
+      - ./docker/env/branch.env
+    depends_on:
+      branch-db:
+        condition: service_healthy
+      central-app:
+        condition: service_started
+    ports:
+      - "8081:8000"
+
+  branch-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pos-branch-worker
+    restart: unless-stopped
+    env_file:
+      - ./docker/env/branch.env
+    depends_on:
+      branch-db:
+        condition: service_healthy
+      central-app:
+        condition: service_started
+    command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=1", "--timeout=120"]
+
+volumes:
+  central_db_data:
+  branch_db_data:

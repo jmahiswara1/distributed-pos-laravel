@@ -1,0 +1,16 @@
+{
+    "name": "POS Orbit",
+    "short_name": "POS Orbit",
+    "start_url": "/dashboard",
+    "display": "standalone",
+    "background_color": "#020617",
+    "theme_color": "#020617",
+    "description": "Sistem Point of Sale terdistribusi dengan sinkronisasi cabang dan laporan kasir.",
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "48x48",
+            "type": "image/x-icon"
+        }
+    ]
+}

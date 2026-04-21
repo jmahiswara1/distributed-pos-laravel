@@ -1,0 +1,88 @@
+@import url('https://fonts.bunny.net/css?family=space-grotesk:400,500,700|dm-sans:400,500,700|ibm-plex-mono:400,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --font-display: 'Space Grotesk', sans-serif;
+        --font-body: 'DM Sans', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+        --surface-glass: rgba(15, 23, 42, 0.75);
+        --surface-soft: rgba(255, 255, 255, 0.06);
+    }
+
+    html {
+        font-family: var(--font-body);
+    }
+
+    body {
+        @apply bg-slate-950 text-slate-100;
+        background-image:
+            radial-gradient(circle at top left, rgba(34, 211, 238, 0.18), transparent 30%),
+            radial-gradient(circle at top right, rgba(251, 191, 36, 0.12), transparent 28%),
+            linear-gradient(180deg, #020617 0%, #020617 100%);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+    }
+}
+
+@layer components {
+    .glass-panel {
+        background: var(--surface-glass);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 20px 80px rgba(8, 15, 35, 0.45);
+    }
+
+    .panel {
+        @apply rounded-[24px] border border-white/10 bg-white/5 p-5 shadow-2xl shadow-slate-950/20;
+    }
+
+    .metric-card {
+        @apply panel flex flex-col gap-3;
+    }
+
+    .metric-label {
+        @apply font-mono text-[11px] uppercase tracking-[0.28em] text-slate-400;
+    }
+
+    .metric-value {
+        @apply text-3xl font-semibold text-white;
+    }
+
+    .badge-soft {
+        @apply inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-slate-200;
+    }
+
+    .input-shell {
+        @apply mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-400/20;
+    }
+
+    .action-primary {
+        @apply rounded-2xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200;
+    }
+
+    .action-secondary {
+        @apply rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10;
+    }
+
+    .table-shell {
+        @apply min-w-full divide-y divide-white/10 text-sm text-slate-200;
+    }
+
+    .table-shell thead th {
+        @apply px-4 py-3 text-left font-mono text-[11px] uppercase tracking-[0.25em] text-slate-400;
+    }
+
+    .table-shell tbody td {
+        @apply px-4 py-3 align-top text-slate-200;
+    }
+}
